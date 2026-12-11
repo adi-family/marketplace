@@ -218,7 +218,7 @@
     {
       "slug": "rss-reader",
       "name": "RSS Reader",
-      "description": "Self-hosted RSS, Atom, RDF, and JSON Feed reader with local SQLite storage, automatic feed discovery, folders, search, starring, OPML 2.0 import/export, and keyboard navigation.",
+      "description": "Self-hosted RSS, Atom, RDF, and JSON Feed reader with local SQLite storage, automatic feed discovery, folders, search, starring, OPML 2.0 import/export, keyboard navigation, and the rss-news-ranker AI ranking agent.",
       "summary": "Follow RSS, Atom, and JSON feeds in a clean 3-pane reader.",
       "keywords": [
         "rss",
@@ -226,19 +226,31 @@
         "feeds",
         "reader",
         "news",
-        "opml"
+        "opml",
+        "agent",
+        "ranking"
       ],
-      "version": "1.1.3",
+      "version": "1.2.0",
       "repo": "https://github.com/adi-family/mp-rss-reader.git",
-      "commit": "f8a2ece597640b0f15a62fede16b093be33f92cd",
+      "commit": "408ee18d62b0eb017b8d0030eaf050f90a5e3bb1",
       "branch": "main",
       "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='10' fill='%231e1e1e'/><path d='M13 24a11 11 0 0 1 11 11' fill='none' stroke='%23E8532A' stroke-width='3.5' stroke-linecap='round'/><path d='M13 14a21 21 0 0 1 21 21' fill='none' stroke='%23E8532A' stroke-width='3.5' stroke-linecap='round'/><circle cx='15' cy='33' r='3' fill='%23ECEAE6'/></svg>",
-      "readme": "# RSS Reader\n\nA self-hosted RSS, Atom, RDF, and JSON Feed reader built on the **ADI Vite + React 19 + Hono**\ndashboard template (`adi-family/dashboard-vite-react`).\n\nAll subscriptions and articles live in a local SQLite database (`data/rss.sqlite` via `bun:sqlite`)\nwith conditional HTTP fetching (`ETag` / `Last-Modified`), automatic feed discovery from website\nURLs, HTML sanitization, folders, full-text search, starring, OPML 2.0 import/export, light/dark\ntheme toggle, and keyboard navigation.\n\n## Features\n\n- **Four feed formats**: RSS 2.0, RSS 1.0 (RDF), Atom 1.0, and JSON Feed 1.0/1.1.\n- **Auto-discovery**: paste any blog or website URL and the backend finds its `<link rel=\"alternate\">` feed.\n- **3-pane React UI**: Tailwind CSS v4 + shadcn/ui + Lucide icons + TanStack Query + typed Hono RPC (`hc<AppType>(\"/api\")`).\n- **Safe rendering**: strips scripts, iframes, inline styles, and `javascript:` URLs while resolving relative links and images.\n- **OPML 2.0**: import existing subscriptions (preserving folders) and export your list anytime.\n- **Background refresh**: checks feeds every 15 minutes with conditional GET headers, plus manual refresh on demand.\n- **Keyboard shortcuts**: `j`/`k` next/previous article, `m` toggle read, `s` toggle star, `o` open original, `r` refresh, `/` search, `a` add feed.\n\n## Install\n\n```sh\nadi-mono marketplace install store/rss-reader --name \"RSS Reader\"\nadi-mono marketplace start rss-reader\n```\n\nOr click **Install** on its page in the ADI Store.\n\n## Stack & Structure\n\n- `frontend/` — Vite 8 + React 19 + Tailwind CSS v4 + shadcn/ui + TanStack Query + Hono RPC client; pre-built `frontend/dist/` served by `frontend/index.ts`.\n- `backend/` — Hono + Zod typed API (`backend/src/app.ts`, `backend/src/routes/rss.ts`), SQLite store (`bun:sqlite`), zero-dependency RSS/Atom/RDF/JSON Feed parser, HTML sanitizer, OPML 2.0 import/export, and conditional GET fetcher; booted via `backend/index.ts`.\n- `test/rss.test.ts` — Unit tests for parsing, auto-discovery, sanitization, OPML round-trip, and SQLite storage.\n\n## Development & Testing\n\n```sh\n# Unit tests\nbun test\n\n# Typecheck backend & frontend\ncd backend && bun run typecheck\ncd frontend && bun run typecheck && bun run build\n```\n\n## Licence\n\nMIT.\n",
+      "readme": "# RSS Reader\n\nA self-hosted RSS, Atom, RDF, and JSON Feed reader built on the **ADI Vite + React 19 + Hono**\ndashboard template, paired with the **`rss-news-ranker`** agent and **`rank-news`** CLI tool.\n\n## Bundle Elements\n\n| kind | name | what it is |\n| --- | --- | --- |\n| dashboard | `rss-reader` | 3-pane RSS/Atom/RDF/JSON Feed reader with SQLite storage (`dashboards/rss-reader/`) |\n| tool | `rank-news` | CLI tool (`tools/rank-news.ts`) exposing `RankNews(id, { score, category, summary, important })` and article lookup over the RSS Reader HTTP API |\n| agent | `rss-news-ranker` | Backend-less agent (`agents/rss-news-ranker.toml`) wired to `rank-news` to score, categorize, summarize, and flag important articles |\n\n## Features\n\n- **Four feed formats**: RSS 2.0, RSS 1.0 (RDF), Atom 1.0, and JSON Feed 1.0/1.1.\n- **Auto-discovery**: paste any blog or website URL and the backend finds its `<link rel=\"alternate\">` feed.\n- **3-pane React UI**: Tailwind CSS v4 + shadcn/ui + Lucide icons + TanStack Query + typed Hono RPC (`hc<AppType>(\"/api\")`).\n- **AI News Ranking**: score badges (1–10), category pills, concise summaries, an **Important** smart view, and **Newest / Top ranked** sorting.\n- **Safe rendering**: strips scripts, iframes, inline styles, and `javascript:` URLs while resolving relative links and images.\n- **OPML 2.0**: import existing subscriptions (preserving folders) and export your list anytime.\n- **Background refresh**: checks feeds every 15 minutes with conditional GET headers, plus manual refresh on demand.\n- **Keyboard shortcuts**: `j`/`k` next/previous article, `m` toggle read, `s` toggle star, `o` open original, `r` refresh, `/` search, `a` add feed.\n\n## Install\n\n```sh\nadi-mono marketplace install store/rss-reader --name \"RSS Reader\"\nadi-mono marketplace start rss-reader\n```\n\nOr click **Install** on its page in the ADI Store.\n\n### Using `rss-news-ranker`\n\n`rss-news-ranker` ships with **no LLM backend** so it never assumes a specific provider on your machine. Attach any configured LLM backend and run it:\n\n```sh\nadi-mono agents save rss-news-ranker --llm <your-llm-backend-id>\nadi-mono agents run rss-news-ranker --message \"Rank the latest unranked articles\"\n```\n\n## Development & Testing\n\n```sh\n# Unit tests\nbun test\n\n# Typecheck backend & frontend + rebuild pre-built dist/\ncd dashboards/rss-reader/backend && bun run typecheck\ncd dashboards/rss-reader/frontend && bun run typecheck && bun run build\n```\n\n## Licence\n\nMIT.\n",
       "elements": [
         {
           "kind": "dashboard",
           "name": "rss-reader",
-          "description": "3-pane RSS, Atom, RDF, and JSON Feed reader with local SQLite storage."
+          "description": "3-pane RSS, Atom, RDF, and JSON Feed reader with local SQLite storage and ranking UI."
+        },
+        {
+          "kind": "tool",
+          "name": "rank-news",
+          "description": "CLI tool exposing RankNews(id, { score, category, summary, important }) and item lookup over the RSS Reader HTTP API."
+        },
+        {
+          "kind": "agent",
+          "name": "rss-news-ranker",
+          "description": "Backend-less news-ranking agent wired to rank-news to score, categorize, summarize, and flag important articles."
         }
       ]
     }
