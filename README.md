@@ -83,6 +83,64 @@ clone's local excludes so `git status` in an installed app shows only its owner'
 }
 ```
 
+## What an item's page is built from
+
+The entry above installs. Everything below is display text, every field of it optional, and it is
+what the item's page in the [ADI Store](https://withadi.dev/store/) is made of — the page a
+search engine reads. The installer ignores the fields it does not know, so none of this costs a
+machine anything. A block with nothing to say is left off the page: publish what you have words
+for.
+
+| field | what it becomes |
+| --- | --- |
+| `summary` | the one line on the shelf's row |
+| `tagline` | what it is, as a short noun phrase — `Falling-blocks puzzle game`. Goes in the page's title |
+| `icon` | the item's mark |
+| `keywords` | tags, most important first. One that two items share becomes a page, `/store/tag/<word>/`, and the first such is the item's breadcrumb |
+| `gallery` | pictures and clips, in order: `{ "url", "caption", "alt", "kind", "poster" }`. The first picture is the share image |
+| `features` | "What it does" — a list of plain one-line sentences |
+| `usage` | "How to use it" — Markdown: the controls, a prompt to try |
+| `requirements` | "What it needs" beyond ADI, one line each: a key, a model, a port |
+| `faq` | "Questions" — a list of `{ "q", "a" }`, printed ahead of the Store's own about price, accounts and updates |
+| `license` | the item's own licence, as you name it: `MIT` |
+| `publisher` | `{ "name", "url" }`; left out, the page names the repository's owner |
+| `released` | the day this version was published, `YYYY-MM-DD` |
+| `changelog` | "What's new" — releases, newest first: `{ "version", "date", "notes": [...] }` |
+| `readme` | "About" — the long form, in Markdown. Its own `# Title` line is dropped when it repeats the name |
+
+`game-blockfall` in [`apps/marketplace.json`](apps/marketplace.json) carries every one of them and
+is the entry to copy from.
+
+### Pictures
+
+**A new version gives its `icon` and its `gallery` as `https://` URLs, not `data:` URIs.** The
+installer still reads an inline icon, but the Store refuses one on any version published after
+2026-12-12, and its build stops on the entry: a `data:` URI cannot be a share image, is in no
+image index, and is carried again in every page that draws it.
+
+Commit the files to the item's own repository and address them through the commit the entry
+pins, so the picture and the code it is a picture of cannot disagree:
+
+```
+https://raw.githubusercontent.com/adi-family/mp-<slug>/<the full 40-character sha>/assets/icon.svg
+```
+
+The entries that already carried an inline icon stay listed as they are until their next release
+— the list of them is `LEGACY_INLINE` in [`scripts/check.mjs`](scripts/check.mjs), and it only
+gets shorter.
+
+### Check before you push
+
+```sh
+node scripts/check.mjs
+```
+
+It restates what the installer refuses and what the Store refuses, and the workflow beside it
+runs it on every push. The installer validates a manifest whole, so one bad entry here stops
+every machine's sync of all of them.
+
+## Releasing
+
 Releasing a new version is changing `commit` (and `version`, for the reader). Every
 machine sees it on its next sync, and **nothing moves until somebody updates** —
 `adi-mono marketplace update <id>`, a fast-forward that refuses rather than walk over

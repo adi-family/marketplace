@@ -1,0 +1,20 @@
+# Runs scripts/check.mjs on every change to the manifest: the installer's refusals and the ADI
+# Store's, so an entry no machine could sync — or a new version still carrying its pictures as
+# data: URIs — shows up as a failed check on the push that added it.
+name: check
+on:
+  push:
+    paths: ['apps/marketplace.json', 'scripts/check.mjs', '.github/workflows/check.yml']
+  pull_request:
+    paths: ['apps/marketplace.json', 'scripts/check.mjs', '.github/workflows/check.yml']
+permissions:
+  contents: read
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check.mjs

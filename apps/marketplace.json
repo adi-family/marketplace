@@ -52,6 +52,39 @@
       "slug": "game-blockfall",
       "name": "Blockfall",
       "description": "A falling-blocks puzzle, frontend-only, with a 7-bag randomizer, SRS rotation and wall kicks, ghost piece, hold, and DAS/ARR key repeat.",
+      "tagline": "Falling-blocks puzzle game",
+      "features": [
+        "A 10×20 well and the seven standard tetromino shapes, dealt from a 7-bag so no piece stays away for long.",
+        "Rotation with wall kicks, a ghost piece that shows where the piece will land, a hold slot and a next-three preview.",
+        "Soft and hard drop, lock delay, and a level curve that speeds the fall up as you clear lines.",
+        "Keyboard on a desktop; an on-screen button bar and swipes on a phone.",
+        "Your best score is kept in the browser's `localStorage`. There is no server-side state and no account."
+      ],
+      "usage": "Arrow keys move the piece and soft-drop it; holding a key repeats.\n\n- `↑` or `x` — rotate clockwise\n- `z` — rotate counter-clockwise\n- `space` — hard drop\n- `c` — hold\n- `p` — pause\n\nOn a touch screen, or below 640px wide, a button bar appears under the well: tap to rotate, swipe to move or hard-drop.",
+      "requirements": [
+        "Nothing beyond ADI. Every rule runs in the browser; the backend only answers a health check."
+      ],
+      "faq": [
+        {
+          "q": "Does Blockfall work on a phone?",
+          "a": "Yes. On any touch screen, or below 640px wide, it shows a button bar under the well, and a swipe on the well moves or hard-drops the piece."
+        },
+        {
+          "q": "Where is my best score kept?",
+          "a": "In your browser's `localStorage`, under `adi.blockfall.best`. It survives a reload, belongs to that browser, and never reaches a server."
+        }
+      ],
+      "license": "MIT",
+      "released": "2026-11-07",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-07",
+          "notes": [
+            "First release."
+          ]
+        }
+      ],
       "keywords": [
         "game",
         "blockfall",
