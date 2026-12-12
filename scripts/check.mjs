@@ -33,6 +33,22 @@ const LEGACY_INLINE = new Set([
 
 const SAFE_NAME = /^[A-Za-z0-9._-]+$/;
 const FULL_SHA = /^[0-9a-fA-F]{40}$/;
+const CATEGORIES = new Set([
+  'ai',
+  'automation',
+  'business',
+  'communication',
+  'data',
+  'design',
+  'developer',
+  'finance',
+  'games',
+  'news',
+  'productivity',
+  'security',
+  'utilities',
+]);
+const MAX_ADDITIONAL_CATEGORIES = 2;
 
 const problems = [];
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
@@ -71,6 +87,29 @@ function check(bundle) {
   }
 
   // ---- what the Store refuses on top ----
+  const primaryCategory = text(bundle.category).toLowerCase();
+  if (!primaryCategory || !CATEGORIES.has(primaryCategory)) {
+    bad(`\`category\` must be one of: ${[...CATEGORIES].join(', ')}`);
+  }
+  if (bundle.categories !== undefined) {
+    if (!Array.isArray(bundle.categories)) {
+      bad(`\`categories\` must be a list of up to ${MAX_ADDITIONAL_CATEGORIES} category slugs`);
+    } else if (bundle.categories.length > MAX_ADDITIONAL_CATEGORIES) {
+      bad(`\`categories\` allows at most ${MAX_ADDITIONAL_CATEGORIES} additional categories`);
+    } else {
+      const seenCats = new Set([primaryCategory]);
+      for (const item of bundle.categories) {
+        const cat = text(item).toLowerCase();
+        if (!cat || !CATEGORIES.has(cat)) {
+          bad(`\`categories\` entry "${item}" is not one of: ${[...CATEGORIES].join(', ')}`);
+        } else if (seenCats.has(cat)) {
+          bad(`\`categories\` entry "${cat}" duplicates primary or another category`);
+        } else {
+          seenCats.add(cat);
+        }
+      }
+    }
+  }
   const pin = `${text(bundle.slug)}@${text(bundle.commit).toLowerCase()}`;
   const inline = pictures.filter(([, url]) => url.toLowerCase().startsWith('data:')).map(([field]) => field);
   if (inline.length > 0 && !LEGACY_INLINE.has(pin)) {
