@@ -20,14 +20,7 @@ const FILE = new URL('../apps/marketplace.json', import.meta.url);
  * Nothing is ever added here; a line comes out when its item releases.
  */
 const LEGACY_INLINE = new Set([
-  'game-2048@dec70b6ddee3cdf3c3c453395e0cb09f957829a0',
-  'game-blockfall@69308712236f2da28f7db9cf966dddc79688ab96',
-  'game-bricks@f736353c0dcbd81d0e70f18022de6d95ac0ec5f6',
-  'game-mines@4bdae6ebe51e1aed695450536f5b4d3fdc46c53f',
-  'game-snake@b4bd2350d6a651f8b6b1f09cac083622a465d7eb',
   'invoice-generator@414c0d9de9aa6a9e581b4a85a72dc34721ba7cbd',
-  'n8n@849f69350bc041768016d5edd86600dee3b7dc24',
-  'n8n-toolbox@233a30ae9cfcfbbf274da3908411fe3e4b24bd1b',
   'rss-reader@1601c9c9e711a92d6d13783af07f0359ead2448f',
 ]);
 
