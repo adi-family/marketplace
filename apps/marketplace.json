@@ -372,6 +372,76 @@
           "caption": "Mobile · Settings — Presets, Designs, Payments, Clients, and AI Agent organized cleanly in one place."
         }
       ]
+    },
+    {
+      "slug": "producthunt",
+      "name": "Product Hunt",
+      "category": "business",
+      "categories": [
+        "news",
+        "productivity"
+      ],
+      "tagline": "Official Product Hunt MCP server for research and launches",
+      "description": "Connect ADI agents to Product Hunt over its official remote MCP server — research new products, compare alternatives, read reviews and leaderboards, and draft, check, and schedule your launch.",
+      "summary": "Official Product Hunt Streamable HTTP MCP server for startup research, leaderboards, and launch management.",
+      "keywords": [
+        "product-hunt",
+        "mcp",
+        "startups",
+        "launches",
+        "research",
+        "leaderboard"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-13",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-producthunt.git",
+      "commit": "3661a8770b1ec9bff5b2d48b9f610c2376fb31c7",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-producthunt/3661a8770b1ec9bff5b2d48b9f610c2376fb31c7/assets/icon.svg",
+      "features": [
+        "Registers Product Hunt’s official remote Streamable HTTP MCP server (`https://mcp.producthunt.com/mcp`) under the id `producthunt`.",
+        "Research and compare products: inspect makers, pricing, ratings, review highlights, alternatives, and investable startups ranked by Product Hunt’s Series A forecast.",
+        "Discover what’s new: search launches, browse categories, and check daily, weekly, monthly, or yearly leaderboards.",
+        "Manage your launch: start a draft, add images, check for missing details, preview changes, submit, edit, or reschedule with confirmation.",
+        "Uses OAuth with PKCE (CIMD or Dynamic Client Registration) — no API keys or static tokens to copy."
+      ],
+      "usage": "1. Install the bundle to register the `producthunt` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/producthunt\n```\n\n2. Attach `producthunt` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp producthunt\n```\n\n3. Complete OAuth sign-in with your Product Hunt account when prompted, then verify by asking:\n\n> \"Which Product Hunt account am I connected as?\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth with PKCE (CIMD or Dynamic Client Registration).",
+        "A Product Hunt account to sign in for personalized startup rankings and managing your own drafts and launches (public search, reviews, and leaderboards use public Product Hunt data)."
+      ],
+      "faq": [
+        {
+          "q": "Do I need a Product Hunt API key?",
+          "a": "No. Product Hunt’s MCP server uses OAuth with PKCE (CIMD or DCR) — you sign in with your Product Hunt account in the browser and approve access, with no key or token to copy."
+        },
+        {
+          "q": "Will my assistant submit or change a launch without asking?",
+          "a": "No. Submitting, editing, and rescheduling each start with a preview of the exact change, and the server instructs your assistant to show that preview and wait for your confirmation first."
+        },
+        {
+          "q": "What can it access in my Product Hunt account?",
+          "a": "Your profile and the drafts and launches you can manage as a hunter, maker, or team member, plus investable startup rankings. Product search, reviews, and leaderboards use public Product Hunt data."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-13",
+          "notes": [
+            "Initial release registering Product Hunt’s official Streamable HTTP MCP server (`https://mcp.producthunt.com/mcp`)."
+          ]
+        }
+      ],
+      "readme": "# Product Hunt MCP\n\nConnect ADI agents and assistants to [Product Hunt](https://www.producthunt.com/mcp/install) through Product Hunt's official remote Model Context Protocol (MCP) server. Research new products, compare alternatives, read reviews and leaderboards, and draft, check, and schedule your launch.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `producthunt` | Product Hunt's official Streamable HTTP MCP server (`https://mcp.producthunt.com/mcp`) |\n\n## What it does\n\n- **Research and compare** — Find investable startups among recent launches, read product profiles with makers, pricing, ratings, and review highlights, and find alternatives worth a look.\n- **Discover what's new** — Search launches, browse categories, and see what topped the leaderboard on any day, week, month, or year.\n- **Launch your product** — Start a draft, add images, find what's missing, preview the result, and submit when you're ready. Edit or reschedule after you submit.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/producthunt\n```\n\nThis registers the `producthunt` MCP server definition (`https://mcp.producthunt.com/mcp`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp producthunt\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show producthunt\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.producthunt.com/mcp`)\n- **Auth**: OAuth with PKCE — clients identify themselves with OAuth Client ID Metadata Documents (CIMD) or register with Dynamic Client Registration (DCR). There is **no API key** to copy or store.\n- Public Product Hunt data (product search, reviews, leaderboards) is available; signing in with your Product Hunt account unlocks investable startup rankings and managing your own drafts and launches.\n\n## Verify\n\nOnce connected and authenticated, ask your agent:\n\n> \"Which Product Hunt account am I connected as?\"\n\n## Links\n\n- Official install guide: https://www.producthunt.com/mcp/install\n- Markdown install spec: https://www.producthunt.com/mcp/install.md\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "producthunt",
+          "description": "Product Hunt’s official Streamable HTTP MCP server (`https://mcp.producthunt.com/mcp`) with OAuth PKCE authentication."
+        }
+      ]
     }
   ]
 }
