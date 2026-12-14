@@ -442,6 +442,76 @@
           "description": "Product Hunt’s official Streamable HTTP MCP server (`https://mcp.producthunt.com/mcp`) with OAuth PKCE authentication."
         }
       ]
+    },
+    {
+      "slug": "atlassian",
+      "name": "Atlassian",
+      "category": "developer",
+      "categories": [
+        "productivity",
+        "business"
+      ],
+      "tagline": "Official Atlassian Remote MCP server (v2) for Jira, Confluence, Bitbucket, and Loom",
+      "description": "Connect ADI agents to Atlassian over its official remote MCP server (v2) — search, summarize, create, and update work across Jira, Jira Service Management, Confluence, Bitbucket, Loom, Projects, and Goals powered by Teamwork Graph.",
+      "summary": "Official Atlassian Streamable HTTP MCP server (v2) for Jira, Confluence, Bitbucket, Loom, and Teamwork Graph.",
+      "keywords": [
+        "atlassian",
+        "mcp",
+        "jira",
+        "confluence",
+        "bitbucket",
+        "loom"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-atlassian.git",
+      "commit": "ae75ac3071ef956db993ba079d89ca81a1739c6c",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-atlassian/ae75ac3071ef956db993ba079d89ca81a1739c6c/assets/icon.svg",
+      "features": [
+        "Registers Atlassian’s official remote Streamable HTTP MCP server v2 (`https://mcp.atlassian.com/v2/mcp`) under the id `atlassian`.",
+        "Search and summarize across Jira, Jira Service Management, Confluence, Bitbucket, Projects, Goals, and more without switching tabs.",
+        "Work across multiple Atlassian sites, Bitbucket workspaces, and Trello workspaces in your organization in a single session.",
+        "Retrieve and review Loom video and meeting recordings, and create or update Jira work items and Confluence pages from natural language.",
+        "Uses OAuth 2.1 authorization so every action respects your existing Atlassian access controls and permissions."
+      ],
+      "usage": "1. Install the bundle to register the `atlassian` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/atlassian\n```\n\n2. Attach `atlassian` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp atlassian\n```\n\n3. Complete OAuth 2.1 sign-in with your Atlassian account when prompted, select the sites and workspaces you want to connect, then verify by asking:\n\n> \"Summarize my recent Jira work items and open Confluence updates.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 authentication.",
+        "An Atlassian Cloud account with access to the Jira, Confluence, Bitbucket, Loom, or Trello sites/workspaces you want to connect."
+      ],
+      "faq": [
+        {
+          "q": "Do I need an Atlassian API token?",
+          "a": "No. Atlassian’s remote MCP server uses OAuth 2.1 by default — you sign in with your Atlassian account in the browser and choose which sites and workspaces to authorize. Optional API token authentication is also supported by Atlassian if needed."
+        },
+        {
+          "q": "Can I connect multiple Atlassian sites and workspaces?",
+          "a": "Yes. During OAuth sign-in you can select multiple sites, Bitbucket workspaces, and Trello workspaces within the same organization (unless restricted by your organization admin). To change your selection later, disconnect and reconnect."
+        },
+        {
+          "q": "What permissions does the agent have?",
+          "a": "All actions run with your existing Atlassian access controls and permissions on the sites and workspaces you authorized. Enriched Teamwork Graph search/context tools also consume Rovo credits according to your Atlassian plan."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering Atlassian’s official remote Streamable HTTP MCP server v2 (`https://mcp.atlassian.com/v2/mcp`)."
+          ]
+        }
+      ],
+      "readme": "# Atlassian MCP\n\nConnect ADI agents and assistants to [Atlassian](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/) through Atlassian's official remote Model Context Protocol (MCP) server (v2). Search, summarize, create, and update work across Jira, Jira Service Management, Confluence, Bitbucket, Loom, Projects, and Goals in one conversation — powered by Teamwork Graph.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `atlassian` | Atlassian's official Streamable HTTP MCP server v2 (`https://mcp.atlassian.com/v2/mcp`) |\n\n## What it does\n\n- **Search and summarize across Atlassian apps** — Query and summarize Jira, Jira Service Management, Confluence, Bitbucket, Projects, Goals, and more without switching tabs.\n- **Work across multiple sites** — Connect several Atlassian sites, Bitbucket workspaces, and Trello workspaces in your organization at once.\n- **Retrieve Loom recordings** — Pull and review video and meeting recordings from Loom.\n- **Create and update work** — Create and update Jira work items, transition statuses, add comments, or draft Confluence pages from natural language commands.\n- **Automate repetitive tasks** — Turn meeting notes or specs directly into structured Jira work items or Confluence updates.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/atlassian\n```\n\nThis registers the `atlassian` MCP server definition (`https://mcp.atlassian.com/v2/mcp`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp atlassian\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show atlassian\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.atlassian.com/v2/mcp`)\n- **Auth**: OAuth 2.1 — sign in with your Atlassian account when prompted and select the sites, Bitbucket workspaces, and Trello workspaces in your organization that you want the agent to access. All actions respect your existing Atlassian access controls and permissions.\n- Optional API token authentication is also supported by Atlassian's remote MCP server if needed.\n- To add or remove connected sites later, disconnect and reconnect the Atlassian MCP server to update your selection.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"Summarize my recent Jira work items and open Confluence updates.\"\n\n## Notes\n\n- Enriched Teamwork Graph search and context tools (such as `getTeamworkGraphContext`, `searchAtlassian`, and `search`) consume Rovo credits according to your Atlassian plan.\n- If you connect through an MCP gateway that requires a flat tool list instead of discovery/execute tools, you can point the URL to `https://mcp.atlassian.com/v2/mcp?tools=all`.\n\n## Links\n\n- Official setup guide: https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "atlassian",
+          "description": "Atlassian’s official Streamable HTTP MCP server v2 (`https://mcp.atlassian.com/v2/mcp`) with OAuth 2.1 authentication."
+        }
+      ]
     }
   ]
 }
