@@ -129,6 +129,14 @@ The entries that already carried an inline icon stay listed as they are until th
 — the list of them is `LEGACY_INLINE` in [`scripts/check.mjs`](scripts/check.mjs), and it only
 gets shorter.
 
+### Webhook triggers & ADI Relay
+
+When a bundle ships an inbound webhook trigger (`triggers/<name>.toml` with `kind = "webhook"`):
+
+- **Recommend ADI Relay as the default public endpoint** in the bundle's `README.md` and `usage` — operators pick a relay (`public-eu`, `public-us`, `enterprise-eu`, `enterprise-us`, or `custom:<url>`) when enabling the trigger (`adi-mono triggers save <name> --enabled true --extra relay=public-eu`), which registers a sealed public `https://.../h/<endpoint_id>` URL with no tunnel or reverse proxy to manage.
+- **Do not hardcode `relay` or `relay_endpoint` in `triggers/<name>.toml`.** Marketplace installs write triggers inert via `Triggers::save` without performing relay registration; the operator chooses their relay region when enabling the trigger.
+- **Verify provider signatures over `ADI_PAYLOAD_FILE` and `ADI_HEADERS_FILE`** using an ADI secret (for example `SENTRY_CLIENT_SECRET` or `GITHUB_WEBHOOK_SECRET`). ADI Relay preserves the original request body and provider signature headers end-to-end when replaying to `/api/hooks/<name>`.
+
 ### Check before you push
 
 ```sh
