@@ -512,6 +512,795 @@
           "description": "Atlassian’s official Streamable HTTP MCP server v2 (`https://mcp.atlassian.com/v2/mcp`) with OAuth 2.1 authentication."
         }
       ]
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "category": "developer",
+      "categories": [
+        "productivity",
+        "automation"
+      ],
+      "tagline": "Official GitHub remote MCP server for repos, PRs, issues, and Actions",
+      "description": "Connect ADI agents to GitHub over its official remote MCP server — browse repositories, review pull requests, triage issues, search code, and inspect Actions workflows.",
+      "summary": "Official GitHub Streamable HTTP MCP server for repositories, pull requests, issues, code search, and Actions.",
+      "keywords": [
+        "github",
+        "mcp",
+        "git",
+        "pull-requests",
+        "issues",
+        "code-review"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-github.git",
+      "commit": "d23c87afcc6245a2687ac824a579eae0ec06846a",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-github/d23c87afcc6245a2687ac824a579eae0ec06846a/assets/icon.svg",
+      "features": [
+        "Registers GitHub’s official remote Streamable HTTP MCP server (`https://api.githubcopilot.com/mcp/`) under the id `github`.",
+        "Read and navigate repositories: inspect files, branches, commits, releases, and run code search across orgs.",
+        "Manage pull requests and issues: create, comment, label, review diffs, and check merge status.",
+        "Monitor GitHub Actions workflows, jobs, and security advisories directly from chat.",
+        "Uses OAuth 2.1 authentication (or optional Personal Access Token) respecting your GitHub permissions."
+      ],
+      "usage": "1. Install the bundle to register the `github` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/github\n```\n\n2. Attach `github` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp github\n```\n\n3. Complete OAuth sign-in with your GitHub account when prompted, then verify by asking:\n\n> \"List my open pull requests across repositories.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 authentication.",
+        "A GitHub account with access to the repositories and organizations you want to connect."
+      ],
+      "faq": [
+        {
+          "q": "Do I need a GitHub Personal Access Token?",
+          "a": "No. GitHub’s official remote MCP server supports OAuth 2.1 — sign in with your GitHub account in the browser and approve access without copying static tokens."
+        },
+        {
+          "q": "Does it work with private repositories?",
+          "a": "Yes. Actions run with the permissions of your authenticated GitHub account and any organization OAuth policies in effect."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering GitHub’s official remote Streamable HTTP MCP server (`https://api.githubcopilot.com/mcp/`)."
+          ]
+        }
+      ],
+      "readme": "# GitHub MCP\n\nConnect ADI agents and assistants to [GitHub](https://github.com/github/github-mcp-server) through GitHub's official remote Model Context Protocol (MCP) server. Browse repositories, review pull requests, triage issues, search code, and inspect Actions workflows.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `github` | GitHub's official Streamable HTTP MCP server (`https://api.githubcopilot.com/mcp/`) |\n\n## What it does\n\n- **Repositories & code** — Browse files, branches, commits, releases, and search code across your repositories.\n- **Pull requests & issues** — Create, triage, label, comment on, and review pull requests and issues.\n- **Actions & security** — Inspect workflow runs, job logs, and repository security alerts.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/github\n```\n\nThis registers the `github` MCP server definition (`https://api.githubcopilot.com/mcp/`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp github\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show github\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://api.githubcopilot.com/mcp/`)\n- **Auth**: OAuth 2.1 — sign in with your GitHub account when prompted. All actions respect your existing repository and organization permissions.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"List my open pull requests across repositories.\"\n\n## Links\n\n- Official MCP documentation: https://github.com/github/github-mcp-server\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "github",
+          "description": "GitHub’s official Streamable HTTP MCP server (`https://api.githubcopilot.com/mcp/`) with OAuth 2.1 authentication."
+        }
+      ]
+    },
+    {
+      "slug": "linear",
+      "name": "Linear",
+      "category": "developer",
+      "categories": [
+        "productivity",
+        "business"
+      ],
+      "tagline": "Official Linear remote MCP server for issues, projects, and cycles",
+      "description": "Connect ADI agents to Linear over its official remote MCP server — search, create, update, and triage issues, projects, cycles, comments, and roadmaps.",
+      "summary": "Official Linear Streamable HTTP MCP server for issue tracking, projects, cycles, and product roadmaps.",
+      "keywords": [
+        "linear",
+        "mcp",
+        "issues",
+        "project-management",
+        "sprints",
+        "roadmap"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-linear.git",
+      "commit": "af23516a992e4c4b9fbd03909a456a9c8a696e56",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-linear/af23516a992e4c4b9fbd03909a456a9c8a696e56/assets/icon.svg",
+      "features": [
+        "Registers Linear’s official remote Streamable HTTP MCP server (`https://mcp.linear.app/mcp`) under the id `linear`.",
+        "Create, search, filter, and update Linear issues, priorities, labels, assignees, and workflow states.",
+        "Inspect and manage projects, milestones, cycles, and team roadmaps directly from chat.",
+        "Read and post issue comments and link engineering work to specs or PRs.",
+        "Uses OAuth 2.1 with PKCE — sign in with your Linear account, no API key needed."
+      ],
+      "usage": "1. Install the bundle to register the `linear` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/linear\n```\n\n2. Attach `linear` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp linear\n```\n\n3. Complete OAuth sign-in with your Linear account when prompted, then verify by asking:\n\n> \"Show me my assigned Linear issues in the current cycle.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 with PKCE.",
+        "A Linear account and workspace."
+      ],
+      "faq": [
+        {
+          "q": "Do I need a Linear API key?",
+          "a": "No. Linear’s remote MCP server uses OAuth 2.1 with PKCE — you authorize directly in the browser with your Linear account."
+        },
+        {
+          "q": "Does it respect my Linear workspace permissions?",
+          "a": "Yes. Every query and mutation runs under your authenticated Linear user permissions."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering Linear’s official remote Streamable HTTP MCP server (`https://mcp.linear.app/mcp`)."
+          ]
+        }
+      ],
+      "readme": "# Linear MCP\n\nConnect ADI agents and assistants to [Linear](https://linear.app/docs/mcp) through Linear's official remote Model Context Protocol (MCP) server. Search, create, update, and triage issues, projects, cycles, comments, and roadmaps.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `linear` | Linear's official Streamable HTTP MCP server (`https://mcp.linear.app/mcp`) |\n\n## What it does\n\n- **Issues & triage** — Search, create, update, assign, label, and transition issues across teams.\n- **Projects & cycles** — Inspect active cycles, project progress, milestones, and roadmaps.\n- **Collaboration** — Read context and post comments without leaving your agent conversation.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/linear\n```\n\nThis registers the `linear` MCP server definition (`https://mcp.linear.app/mcp`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp linear\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show linear\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.linear.app/mcp`)\n- **Auth**: OAuth 2.1 with PKCE — sign in with your Linear account when prompted. No static API key is required.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"Show me my assigned Linear issues in the current cycle.\"\n\n## Links\n\n- Official MCP documentation: https://linear.app/docs/mcp\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "linear",
+          "description": "Linear’s official Streamable HTTP MCP server (`https://mcp.linear.app/mcp`) with OAuth 2.1 authentication."
+        }
+      ]
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "category": "productivity",
+      "categories": [
+        "business",
+        "communication"
+      ],
+      "tagline": "Official Notion remote MCP server for pages, wikis, and databases",
+      "description": "Connect ADI agents to Notion over its official remote MCP server — search across your workspace, read and draft pages, query databases, and keep docs up to date.",
+      "summary": "Official Notion Streamable HTTP MCP server for workspace search, pages, wikis, and databases.",
+      "keywords": [
+        "notion",
+        "mcp",
+        "docs",
+        "wiki",
+        "knowledge-base",
+        "databases"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-notion.git",
+      "commit": "e8fe54786ebb17e6a5aeb0302be5b6ab78f478e4",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-notion/e8fe54786ebb17e6a5aeb0302be5b6ab78f478e4/assets/icon.svg",
+      "features": [
+        "Registers Notion’s official remote Streamable HTTP MCP server (`https://mcp.notion.com/mcp`) under the id `notion`.",
+        "Search across Notion pages, wikis, and databases using natural language.",
+        "Read full page contents, summarize specs, and draft or update structured Notion pages.",
+        "Query and update Notion database entries, properties, and comments.",
+        "Uses OAuth 2.1 authorization so agents only see pages and workspaces you grant access to."
+      ],
+      "usage": "1. Install the bundle to register the `notion` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/notion\n```\n\n2. Attach `notion` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp notion\n```\n\n3. Complete OAuth sign-in with your Notion account when prompted, then verify by asking:\n\n> \"Search my Notion workspace for recent meeting notes.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 authentication.",
+        "A Notion account and workspace."
+      ],
+      "faq": [
+        {
+          "q": "Do I need to create a Notion internal integration token?",
+          "a": "No. Notion’s official remote MCP server uses OAuth 2.1 — sign in with Notion in the browser and approve workspace access directly."
+        },
+        {
+          "q": "Can the agent access private pages I do not share?",
+          "a": "Actions respect your Notion account permissions and the workspace access you approve during OAuth."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering Notion’s official remote Streamable HTTP MCP server (`https://mcp.notion.com/mcp`)."
+          ]
+        }
+      ],
+      "readme": "# Notion MCP\n\nConnect ADI agents and assistants to [Notion](https://developers.notion.com/docs/mcp) through Notion's official remote Model Context Protocol (MCP) server. Search across your workspace, read and draft pages, query databases, and keep docs up to date.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `notion` | Notion's official Streamable HTTP MCP server (`https://mcp.notion.com/mcp`) |\n\n## What it does\n\n- **Workspace search** — Find relevant pages, specs, and notes across your Notion workspace.\n- **Pages & wikis** — Read, summarize, create, and update structured Notion documents.\n- **Databases** — Query records, add entries, and update database properties.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/notion\n```\n\nThis registers the `notion` MCP server definition (`https://mcp.notion.com/mcp`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp notion\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show notion\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.notion.com/mcp`)\n- **Auth**: OAuth 2.1 — sign in with your Notion account and select the workspace to connect.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"Search my Notion workspace for recent meeting notes.\"\n\n## Links\n\n- Official MCP documentation: https://developers.notion.com/docs/mcp\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "notion",
+          "description": "Notion’s official Streamable HTTP MCP server (`https://mcp.notion.com/mcp`) with OAuth 2.1 authentication."
+        }
+      ]
+    },
+    {
+      "slug": "sentry",
+      "name": "Sentry",
+      "category": "developer",
+      "categories": [
+        "utilities",
+        "security"
+      ],
+      "tagline": "Official Sentry remote MCP server for error triage and root-cause analysis",
+      "description": "Connect ADI agents to Sentry over its official remote MCP server — inspect issues, stack traces, releases, traces, and AI-powered root-cause analysis.",
+      "summary": "Official Sentry Streamable HTTP MCP server for error tracking, stack traces, releases, and diagnostics.",
+      "keywords": [
+        "sentry",
+        "mcp",
+        "errors",
+        "observability",
+        "debugging",
+        "monitoring"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-sentry.git",
+      "commit": "a37619bc066561ea47666a2b43b0265c07bdd2f9",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-sentry/a37619bc066561ea47666a2b43b0265c07bdd2f9/assets/icon.svg",
+      "features": [
+        "Registers Sentry’s official remote Streamable HTTP MCP server (`https://mcp.sentry.dev/mcp`) under the id `sentry`.",
+        "Query unresolved errors, stack traces, breadcrumbs, tags, and affected users.",
+        "Inspect projects, releases, deploys, and performance traces.",
+        "Trigger Sentry root-cause analysis and turn error reports directly into code fixes.",
+        "Uses OAuth 2.1 authentication respecting your Sentry organization and team permissions."
+      ],
+      "usage": "1. Install the bundle to register the `sentry` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/sentry\n```\n\n2. Attach `sentry` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp sentry\n```\n\n3. Complete OAuth sign-in with your Sentry account when prompted, then verify by asking:\n\n> \"List the top unresolved Sentry issues in my organization.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 authentication.",
+        "A Sentry account and organization."
+      ],
+      "faq": [
+        {
+          "q": "Do I need a Sentry auth token?",
+          "a": "No. Sentry’s official remote MCP server uses OAuth 2.1 — sign in with your Sentry account in the browser when prompted."
+        },
+        {
+          "q": "Can it triage issues across multiple Sentry projects?",
+          "a": "Yes. It can query any organization and project your authenticated Sentry account has access to."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering Sentry’s official remote Streamable HTTP MCP server (`https://mcp.sentry.dev/mcp`)."
+          ]
+        }
+      ],
+      "readme": "# Sentry MCP\n\nConnect ADI agents and assistants to [Sentry](https://docs.sentry.io/product/sentry-mcp/) through Sentry's official remote Model Context Protocol (MCP) server. Inspect issues, stack traces, releases, traces, and AI-powered root-cause analysis.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `sentry` | Sentry's official Streamable HTTP MCP server (`https://mcp.sentry.dev/mcp`) |\n\n## What it does\n\n- **Error triage** — Search and inspect issues, stack traces, event payloads, and frequency trends.\n- **Root-cause analysis** — Pull diagnostics and context to pinpoint bugs faster.\n- **Releases & health** — Check release adoption, regressions, and project health.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/sentry\n```\n\nThis registers the `sentry` MCP server definition (`https://mcp.sentry.dev/mcp`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp sentry\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show sentry\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.sentry.dev/mcp`)\n- **Auth**: OAuth 2.1 — sign in with your Sentry account when prompted. No static auth token required.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"List the top unresolved Sentry issues in my organization.\"\n\n## Links\n\n- Official MCP documentation: https://docs.sentry.io/product/sentry-mcp/\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "sentry",
+          "description": "Sentry’s official Streamable HTTP MCP server (`https://mcp.sentry.dev/mcp`) with OAuth 2.1 authentication."
+        }
+      ]
+    },
+    {
+      "slug": "figma",
+      "name": "Figma",
+      "category": "design",
+      "categories": [
+        "developer",
+        "productivity"
+      ],
+      "tagline": "Official Figma remote MCP server for design-to-code context and components",
+      "description": "Connect ADI agents to Figma over its official remote MCP server — inspect frames, components, design tokens, styles, and Code Connect mappings for accurate UI implementation.",
+      "summary": "Official Figma Streamable HTTP MCP server for frames, design tokens, components, and design-to-code workflows.",
+      "keywords": [
+        "figma",
+        "mcp",
+        "design",
+        "ui",
+        "components",
+        "design-tokens"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-figma.git",
+      "commit": "6ca29f5a2a76431abf30052df0c0c3197b172075",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-figma/6ca29f5a2a76431abf30052df0c0c3197b172075/assets/icon.svg",
+      "features": [
+        "Registers Figma’s official remote Streamable HTTP MCP server (`https://mcp.figma.com/mcp`) under the id `figma`.",
+        "Read structured layout, spacing, typography, color variables, and component metadata directly from Figma URLs.",
+        "Use Code Connect mappings to align generated UI with your existing component library.",
+        "Capture frame screenshots and inspect design systems without manual redlining.",
+        "Uses OAuth 2.1 authorization tied to your Figma account and file permissions."
+      ],
+      "usage": "1. Install the bundle to register the `figma` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/figma\n```\n\n2. Attach `figma` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp figma\n```\n\n3. Complete OAuth sign-in with your Figma account when prompted, then verify by asking:\n\n> \"Inspect this Figma frame URL and summarize its layout, colors, and typography.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 authentication.",
+        "A Figma account with access to the files you want to inspect."
+      ],
+      "faq": [
+        {
+          "q": "Do I need the Figma desktop app running?",
+          "a": "No. This bundle connects to Figma’s hosted remote MCP server (`https://mcp.figma.com/mcp`), so you can paste Figma file or frame URLs directly."
+        },
+        {
+          "q": "Do I need a Figma Personal Access Token?",
+          "a": "No. Authentication uses Figma’s OAuth 2.1 flow in your browser."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering Figma’s official remote Streamable HTTP MCP server (`https://mcp.figma.com/mcp`)."
+          ]
+        }
+      ],
+      "readme": "# Figma MCP\n\nConnect ADI agents and assistants to [Figma](https://developers.figma.com/docs/figma-mcp-server/) through Figma's official remote Model Context Protocol (MCP) server. Inspect frames, components, design tokens, styles, and Code Connect mappings for accurate UI implementation.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `figma` | Figma's official Streamable HTTP MCP server (`https://mcp.figma.com/mcp`) |\n\n## What it does\n\n- **Design context** — Extract structured layout, auto-layout properties, typography, and spacing from Figma nodes.\n- **Variables & tokens** — Read color, spacing, and theme variables from your design system.\n- **Code Connect** — Map Figma components to real codebase components for higher-fidelity UI code.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/figma\n```\n\nThis registers the `figma` MCP server definition (`https://mcp.figma.com/mcp`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp figma\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show figma\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.figma.com/mcp`)\n- **Auth**: OAuth 2.1 — sign in with your Figma account when prompted. All access respects your Figma file permissions.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"Inspect this Figma frame URL and summarize its layout, colors, and typography.\"\n\n## Links\n\n- Official MCP documentation: https://developers.figma.com/docs/figma-mcp-server/\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "figma",
+          "description": "Figma’s official Streamable HTTP MCP server (`https://mcp.figma.com/mcp`) with OAuth 2.1 authentication."
+        }
+      ]
+    },
+    {
+      "slug": "stripe",
+      "name": "Stripe",
+      "category": "finance",
+      "categories": [
+        "business",
+        "developer"
+      ],
+      "tagline": "Official Stripe remote MCP server for payments, billing, and docs",
+      "description": "Connect ADI agents to Stripe over its official remote MCP server — inspect customers, invoices, subscriptions, payment intents, and search Stripe documentation.",
+      "summary": "Official Stripe Streamable HTTP MCP server for payments, customers, subscriptions, invoices, and API docs.",
+      "keywords": [
+        "stripe",
+        "mcp",
+        "payments",
+        "billing",
+        "invoices",
+        "subscriptions"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-stripe.git",
+      "commit": "9f0b1c80f111a112fc4bf6dbcfb9ed13b8739bf1",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-stripe/9f0b1c80f111a112fc4bf6dbcfb9ed13b8739bf1/assets/icon.svg",
+      "features": [
+        "Registers Stripe’s official remote Streamable HTTP MCP server (`https://mcp.stripe.com`) under the id `stripe`.",
+        "Query and manage customers, products, prices, payment links, invoices, and subscriptions.",
+        "Inspect payment intents, refunds, balances, and disputes directly from your agent.",
+        "Search official Stripe API documentation while building billing integrations.",
+        "Uses OAuth 2.1 authorization so you choose which Stripe account (test or live) to connect."
+      ],
+      "usage": "1. Install the bundle to register the `stripe` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/stripe\n```\n\n2. Attach `stripe` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp stripe\n```\n\n3. Complete OAuth sign-in with your Stripe account when prompted, then verify by asking:\n\n> \"List my recent Stripe customers and active products.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 authentication.",
+        "A Stripe account (sandbox/test mode recommended while developing)."
+      ],
+      "faq": [
+        {
+          "q": "Do I need to paste a Stripe secret API key?",
+          "a": "No. Stripe’s hosted MCP server uses OAuth 2.1 — sign in with Stripe in the browser and authorize the specific account and mode you want."
+        },
+        {
+          "q": "Can I connect a Stripe test/sandbox account first?",
+          "a": "Yes. During OAuth authorization you can choose a sandbox or test-mode account before ever connecting live data."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering Stripe’s official remote Streamable HTTP MCP server (`https://mcp.stripe.com`)."
+          ]
+        }
+      ],
+      "readme": "# Stripe MCP\n\nConnect ADI agents and assistants to [Stripe](https://docs.stripe.com/mcp) through Stripe's official remote Model Context Protocol (MCP) server. Inspect customers, invoices, subscriptions, payment intents, and search Stripe documentation.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `stripe` | Stripe's official Streamable HTTP MCP server (`https://mcp.stripe.com`) |\n\n## What it does\n\n- **Billing & customers** — Look up customers, subscriptions, invoices, products, and prices.\n- **Payments & refunds** — Inspect payment intents, payment links, balances, and disputes.\n- **Stripe docs** — Search up-to-date Stripe API and integration guides while coding.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/stripe\n```\n\nThis registers the `stripe` MCP server definition (`https://mcp.stripe.com`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp stripe\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show stripe\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.stripe.com`)\n- **Auth**: OAuth 2.1 — sign in with your Stripe account when prompted and select the account you want to authorize.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"List my recent Stripe customers and active products.\"\n\n## Links\n\n- Official MCP documentation: https://docs.stripe.com/mcp\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "stripe",
+          "description": "Stripe’s official Streamable HTTP MCP server (`https://mcp.stripe.com`) with OAuth 2.1 authentication."
+        }
+      ]
+    },
+    {
+      "slug": "cloudflare",
+      "name": "Cloudflare",
+      "category": "developer",
+      "categories": [
+        "security",
+        "utilities"
+      ],
+      "tagline": "Official Cloudflare remote MCP server for Workers, DNS, and edge infra",
+      "description": "Connect ADI agents to Cloudflare over its official remote MCP server — inspect and manage Workers, KV, R2, D1, DNS, and edge observability.",
+      "summary": "Official Cloudflare Streamable HTTP MCP server for Workers, storage, DNS, and edge infrastructure.",
+      "keywords": [
+        "cloudflare",
+        "mcp",
+        "workers",
+        "dns",
+        "edge",
+        "cloud"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-cloudflare.git",
+      "commit": "5db089c7afdbd78ce00afd6250ee3256e4fe9cee",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-cloudflare/5db089c7afdbd78ce00afd6250ee3256e4fe9cee/assets/icon.svg",
+      "features": [
+        "Registers Cloudflare’s official remote Streamable HTTP MCP server (`https://mcp.cloudflare.com/mcp`) under the id `cloudflare`.",
+        "Inspect and manage Cloudflare Workers, KV namespaces, R2 buckets, and D1 databases.",
+        "Query account configuration, zones, DNS records, and edge logs.",
+        "Uses OAuth 2.1 authorization tied to your Cloudflare account — no global API keys required."
+      ],
+      "usage": "1. Install the bundle to register the `cloudflare` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/cloudflare\n```\n\n2. Attach `cloudflare` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp cloudflare\n```\n\n3. Complete OAuth sign-in with your Cloudflare account when prompted, then verify by asking:\n\n> \"List my Cloudflare accounts and deployed Workers.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 authentication.",
+        "A Cloudflare account."
+      ],
+      "faq": [
+        {
+          "q": "Do I need a Cloudflare API token?",
+          "a": "No. Cloudflare’s remote MCP server uses OAuth 2.1 — sign in with your Cloudflare account in the browser and approve scoped access."
+        },
+        {
+          "q": "What Cloudflare resources can it access?",
+          "a": "It accesses the Cloudflare accounts and services permitted by your OAuth scopes and user role."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering Cloudflare’s official remote Streamable HTTP MCP server (`https://mcp.cloudflare.com/mcp`)."
+          ]
+        }
+      ],
+      "readme": "# Cloudflare MCP\n\nConnect ADI agents and assistants to [Cloudflare](https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/) through Cloudflare's official remote Model Context Protocol (MCP) server. Inspect and manage Workers, KV, R2, D1, DNS, and edge observability.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `cloudflare` | Cloudflare's official Streamable HTTP MCP server (`https://mcp.cloudflare.com/mcp`) |\n\n## What it does\n\n- **Workers & compute** — Inspect deployed Workers, bindings, and account resources.\n- **Storage & data** — Work with KV, R2, and D1 resources.\n- **Edge & DNS** — Inspect zones, DNS configuration, and observability data.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/cloudflare\n```\n\nThis registers the `cloudflare` MCP server definition (`https://mcp.cloudflare.com/mcp`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp cloudflare\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show cloudflare\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.cloudflare.com/mcp`)\n- **Auth**: OAuth 2.1 — sign in with your Cloudflare account when prompted.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"List my Cloudflare accounts and deployed Workers.\"\n\n## Links\n\n- Official MCP documentation: https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "cloudflare",
+          "description": "Cloudflare’s official Streamable HTTP MCP server (`https://mcp.cloudflare.com/mcp`) with OAuth 2.1 authentication."
+        }
+      ]
+    },
+    {
+      "slug": "supabase",
+      "name": "Supabase",
+      "category": "data",
+      "categories": [
+        "developer",
+        "utilities"
+      ],
+      "tagline": "Official Supabase remote MCP server for Postgres, migrations, and logs",
+      "description": "Connect ADI agents to Supabase over its official remote MCP server — inspect schemas, run SQL, manage migrations, check logs, and work with Edge Functions.",
+      "summary": "Official Supabase Streamable HTTP MCP server for Postgres databases, migrations, logs, and Edge Functions.",
+      "keywords": [
+        "supabase",
+        "mcp",
+        "postgres",
+        "database",
+        "sql",
+        "backend"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-supabase.git",
+      "commit": "27d6541a02e28dc29428d456c2ec3316993cdf53",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-supabase/27d6541a02e28dc29428d456c2ec3316993cdf53/assets/icon.svg",
+      "features": [
+        "Registers Supabase’s official remote Streamable HTTP MCP server (`https://mcp.supabase.com/mcp`) under the id `supabase`.",
+        "Inspect Postgres tables, schemas, policies, and run SQL queries or migrations.",
+        "Check database, Auth, Storage, and Edge Function logs for rapid debugging.",
+        "Generate TypeScript types and inspect Supabase project configuration.",
+        "Uses OAuth 2.1 authorization with organization and project-level scoping."
+      ],
+      "usage": "1. Install the bundle to register the `supabase` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/supabase\n```\n\n2. Attach `supabase` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp supabase\n```\n\n3. Complete OAuth sign-in with your Supabase account when prompted, then verify by asking:\n\n> \"List my Supabase projects and summarize the tables in my active database.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 authentication.",
+        "A Supabase account and organization."
+      ],
+      "faq": [
+        {
+          "q": "Do I need a Supabase Personal Access Token?",
+          "a": "No. Supabase’s hosted MCP server uses OAuth 2.1 — sign in in the browser and choose which organization to authorize."
+        },
+        {
+          "q": "Can I restrict access to a single project or read-only mode?",
+          "a": "Yes. Supabase supports query parameters such as `?project_ref=<ref>&read_only=true` if you customize the server URL with `adi-mono mcp save supabase --url ...`."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering Supabase’s official remote Streamable HTTP MCP server (`https://mcp.supabase.com/mcp`)."
+          ]
+        }
+      ],
+      "readme": "# Supabase MCP\n\nConnect ADI agents and assistants to [Supabase](https://supabase.com/docs/guides/getting-started/mcp) through Supabase's official remote Model Context Protocol (MCP) server. Inspect schemas, run SQL, manage migrations, check logs, and work with Edge Functions.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `supabase` | Supabase's official Streamable HTTP MCP server (`https://mcp.supabase.com/mcp`) |\n\n## What it does\n\n- **Postgres & SQL** — Inspect schemas, run queries, apply migrations, and check advisors.\n- **Logs & debugging** — Pull Postgres, Auth, API, and Edge Function logs.\n- **Project management** — List projects, branches, and generate typed database definitions.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/supabase\n```\n\nThis registers the `supabase` MCP server definition (`https://mcp.supabase.com/mcp`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp supabase\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show supabase\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.supabase.com/mcp`)\n- **Auth**: OAuth 2.1 — sign in with your Supabase account when prompted. You can optionally scope to a single project or read-only mode via URL parameters (`?project_ref=<id>&read_only=true`).\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"List my Supabase projects and summarize the tables in my active database.\"\n\n## Links\n\n- Official MCP documentation: https://supabase.com/docs/guides/getting-started/mcp\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "supabase",
+          "description": "Supabase’s official Streamable HTTP MCP server (`https://mcp.supabase.com/mcp`) with OAuth 2.1 authentication."
+        }
+      ]
+    },
+    {
+      "slug": "vercel",
+      "name": "Vercel",
+      "category": "developer",
+      "categories": [
+        "utilities",
+        "automation"
+      ],
+      "tagline": "Official Vercel remote MCP server for deployments, logs, and projects",
+      "description": "Connect ADI agents to Vercel over its official remote MCP server — inspect deployments, read build and runtime logs, manage projects and domains, and search Vercel docs.",
+      "summary": "Official Vercel Streamable HTTP MCP server for deployments, build logs, projects, domains, and docs.",
+      "keywords": [
+        "vercel",
+        "mcp",
+        "deployments",
+        "nextjs",
+        "hosting",
+        "logs"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-vercel.git",
+      "commit": "2af95fae12e872243a68fdd290092977a9c1910d",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-vercel/2af95fae12e872243a68fdd290092977a9c1910d/assets/icon.svg",
+      "features": [
+        "Registers Vercel’s official remote Streamable HTTP MCP server (`https://mcp.vercel.com`) under the id `vercel`.",
+        "Inspect deployments, preview URLs, build logs, and runtime logs to diagnose failures fast.",
+        "Browse Vercel teams, projects, environment configuration, and custom domains.",
+        "Search official Vercel documentation directly from your coding agent.",
+        "Uses OAuth 2.1 authentication tied to your Vercel account and team permissions."
+      ],
+      "usage": "1. Install the bundle to register the `vercel` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/vercel\n```\n\n2. Attach `vercel` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp vercel\n```\n\n3. Complete OAuth sign-in with your Vercel account when prompted, then verify by asking:\n\n> \"Show my latest Vercel deployments and flag any build errors.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 authentication.",
+        "A Vercel account."
+      ],
+      "faq": [
+        {
+          "q": "Do I need a Vercel API token?",
+          "a": "No. Vercel’s official remote MCP server uses OAuth 2.1 — sign in with Vercel in the browser when prompted."
+        },
+        {
+          "q": "Can it inspect failed deployment logs?",
+          "a": "Yes. Your agent can list recent deployments and pull build or runtime logs to help diagnose issues."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering Vercel’s official remote Streamable HTTP MCP server (`https://mcp.vercel.com`)."
+          ]
+        }
+      ],
+      "readme": "# Vercel MCP\n\nConnect ADI agents and assistants to [Vercel](https://vercel.com/docs/mcp/vercel-mcp) through Vercel's official remote Model Context Protocol (MCP) server. Inspect deployments, read build and runtime logs, manage projects and domains, and search Vercel docs.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `vercel` | Vercel's official Streamable HTTP MCP server (`https://mcp.vercel.com`) |\n\n## What it does\n\n- **Deployments & logs** — Check deployment status, preview URLs, and build/runtime logs.\n- **Projects & domains** — Inspect projects, teams, and domain setup.\n- **Documentation** — Query up-to-date Vercel and Next.js platform docs.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/vercel\n```\n\nThis registers the `vercel` MCP server definition (`https://mcp.vercel.com`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp vercel\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show vercel\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.vercel.com`)\n- **Auth**: OAuth 2.1 — sign in with your Vercel account when prompted.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"Show my latest Vercel deployments and flag any build errors.\"\n\n## Links\n\n- Official MCP documentation: https://vercel.com/docs/mcp/vercel-mcp\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "vercel",
+          "description": "Vercel’s official Streamable HTTP MCP server (`https://mcp.vercel.com`) with OAuth 2.1 authentication."
+        }
+      ]
+    },
+    {
+      "slug": "slack",
+      "name": "Slack",
+      "category": "communication",
+      "categories": [
+        "productivity",
+        "business"
+      ],
+      "tagline": "Official Slack remote MCP server for searching messages and channels",
+      "description": "Connect ADI agents to Slack over its official remote MCP server — search messages and files, read threads, summarize channels, and draft updates with your workspace permissions.",
+      "summary": "Official Slack Streamable HTTP MCP server for workspace search, channel summaries, and thread context.",
+      "keywords": [
+        "slack",
+        "mcp",
+        "chat",
+        "messaging",
+        "channels",
+        "communication"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-slack.git",
+      "commit": "b3b44e4759f5925d2220ab4b925ebaaabc4ce195",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-slack/b3b44e4759f5925d2220ab4b925ebaaabc4ce195/assets/icon.svg",
+      "features": [
+        "Registers Slack’s official remote Streamable HTTP MCP server (`https://mcp.slack.com/mcp`) under the id `slack`.",
+        "Search messages, threads, and files across channels you belong to.",
+        "Read conversation threads and generate concise channel or incident summaries.",
+        "Send or draft messages and look up workspace users and channels.",
+        "Uses first-party Slack OAuth 2.1 so every action respects your Slack workspace permissions."
+      ],
+      "usage": "1. Install the bundle to register the `slack` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/slack\n```\n\n2. Attach `slack` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp slack\n```\n\n3. Complete OAuth sign-in with your Slack account when prompted, then verify by asking:\n\n> \"Summarize the latest discussion in my engineering Slack channel.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 authentication.",
+        "A Slack workspace account (some workspaces may require admin approval for third-party OAuth apps)."
+      ],
+      "faq": [
+        {
+          "q": "Do I need to create a custom Slack app or bot token?",
+          "a": "No. Slack’s official remote MCP server uses OAuth 2.1 — sign in with your Slack workspace directly in the browser."
+        },
+        {
+          "q": "Can the agent read private channels I am not in?",
+          "a": "No. Access is strictly scoped to your authenticated Slack user permissions."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering Slack’s official remote Streamable HTTP MCP server (`https://mcp.slack.com/mcp`)."
+          ]
+        }
+      ],
+      "readme": "# Slack MCP\n\nConnect ADI agents and assistants to [Slack](https://docs.slack.dev/ai/slack-mcp-server/) through Slack's official remote Model Context Protocol (MCP) server. Search messages and files, read threads, summarize channels, and draft updates with your workspace permissions.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `slack` | Slack's official Streamable HTTP MCP server (`https://mcp.slack.com/mcp`) |\n\n## What it does\n\n- **Search & recall** — Search messages, threads, and shared context across your Slack workspace.\n- **Channel & thread summaries** — Catch up on long threads, incidents, or standup channels.\n- **Messaging** — Draft or post messages and look up teammates and channels.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/slack\n```\n\nThis registers the `slack` MCP server definition (`https://mcp.slack.com/mcp`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp slack\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show slack\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.slack.com/mcp`)\n- **Auth**: OAuth 2.1 — sign in with your Slack workspace when prompted. All actions run with your user permissions.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"Summarize the latest discussion in my engineering Slack channel.\"\n\n## Links\n\n- Official MCP documentation: https://docs.slack.dev/ai/slack-mcp-server/\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "slack",
+          "description": "Slack’s official Streamable HTTP MCP server (`https://mcp.slack.com/mcp`) with OAuth 2.1 authentication."
+        }
+      ]
+    },
+    {
+      "slug": "hubspot",
+      "name": "HubSpot",
+      "category": "business",
+      "categories": [
+        "communication",
+        "productivity"
+      ],
+      "tagline": "Official HubSpot remote MCP server for CRM contacts, deals, and tickets",
+      "description": "Connect ADI agents to HubSpot over its official remote MCP server — search and summarize CRM contacts, companies, deals, tickets, and engagement history.",
+      "summary": "Official HubSpot Streamable HTTP MCP server for CRM contacts, companies, deals, and support tickets.",
+      "keywords": [
+        "hubspot",
+        "mcp",
+        "crm",
+        "sales",
+        "deals",
+        "contacts"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-hubspot.git",
+      "commit": "cddbe6148a3452c597d9bcb0dd10e0ed01548407",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-hubspot/cddbe6148a3452c597d9bcb0dd10e0ed01548407/assets/icon.svg",
+      "features": [
+        "Registers HubSpot’s official remote Streamable HTTP MCP server (`https://mcp.hubspot.com`) under the id `hubspot`.",
+        "Search and inspect CRM contacts, companies, deals, tickets, and custom properties.",
+        "Summarize account activity, notes, and pipeline status before customer calls.",
+        "Uses OAuth 2.1 with PKCE so all access honors your HubSpot user permissions."
+      ],
+      "usage": "1. Install the bundle to register the `hubspot` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/hubspot\n```\n\n2. Attach `hubspot` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp hubspot\n```\n\n3. Complete OAuth sign-in with your HubSpot account when prompted, then verify by asking:\n\n> \"Summarize my open HubSpot deals closing this month.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 with PKCE.",
+        "A HubSpot account and CRM portal."
+      ],
+      "faq": [
+        {
+          "q": "Do I need a HubSpot Private App token?",
+          "a": "No. HubSpot’s official remote MCP server uses OAuth 2.1 with PKCE — sign in with your HubSpot account and choose your portal in the browser."
+        },
+        {
+          "q": "Does it respect HubSpot CRM permissions?",
+          "a": "Yes. Agents only access CRM records permitted for your authenticated HubSpot user."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering HubSpot’s official remote Streamable HTTP MCP server (`https://mcp.hubspot.com`)."
+          ]
+        }
+      ],
+      "readme": "# HubSpot MCP\n\nConnect ADI agents and assistants to [HubSpot](https://developers.hubspot.com/mcp) through HubSpot's official remote Model Context Protocol (MCP) server. Search and summarize CRM contacts, companies, deals, tickets, and engagement history.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `hubspot` | HubSpot's official Streamable HTTP MCP server (`https://mcp.hubspot.com`) |\n\n## What it does\n\n- **CRM lookup** — Search contacts, companies, deals, and tickets across your HubSpot portal.\n- **Pipeline & deal prep** — Summarize open deals, recent engagements, and account context.\n- **Account insights** — Pull structured CRM fields and associations into agent workflows.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/hubspot\n```\n\nThis registers the `hubspot` MCP server definition (`https://mcp.hubspot.com`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp hubspot\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show hubspot\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.hubspot.com`)\n- **Auth**: OAuth 2.1 with PKCE — sign in with your HubSpot account and select the portal to connect.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"Summarize my open HubSpot deals closing this month.\"\n\n## Links\n\n- Official MCP documentation: https://developers.hubspot.com/mcp\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "hubspot",
+          "description": "HubSpot’s official Streamable HTTP MCP server (`https://mcp.hubspot.com`) with OAuth 2.1 authentication."
+        }
+      ]
+    },
+    {
+      "slug": "intercom",
+      "name": "Intercom",
+      "category": "communication",
+      "categories": [
+        "business",
+        "productivity"
+      ],
+      "tagline": "Official Intercom remote MCP server for customer conversations and support",
+      "description": "Connect ADI agents to Intercom over its official remote MCP server — search customer conversations, inspect contacts and companies, and synthesize support insights.",
+      "summary": "Official Intercom Streamable HTTP MCP server for customer conversations, contacts, and support insights.",
+      "keywords": [
+        "intercom",
+        "mcp",
+        "support",
+        "customers",
+        "helpdesk",
+        "conversations"
+      ],
+      "version": "1.0.0",
+      "released": "2026-12-14",
+      "license": "MIT",
+      "repo": "https://github.com/adi-family/mp-intercom.git",
+      "commit": "aef07f61bceee34456203e8a34fad62aef7e2272",
+      "branch": "main",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-intercom/aef07f61bceee34456203e8a34fad62aef7e2272/assets/icon.svg",
+      "features": [
+        "Registers Intercom’s official remote Streamable HTTP MCP server (`https://mcp.intercom.com/mcp`) under the id `intercom`.",
+        "Search and read customer conversations, tickets, and message history.",
+        "Inspect contacts, companies, and customer metadata to surface support trends.",
+        "Uses OAuth 2.1 authorization respecting your Intercom workspace permissions (EU workspaces can point to `https://mcp.eu.intercom.com/mcp`)."
+      ],
+      "usage": "1. Install the bundle to register the `intercom` MCP server definition:\n\n```sh\nadi-mono marketplace install adi/intercom\n```\n\n2. Attach `intercom` to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp intercom\n```\n\n3. Complete OAuth sign-in with your Intercom account when prompted, then verify by asking:\n\n> \"Summarize the top customer issues reported in Intercom this week.\"",
+      "requirements": [
+        "An MCP-capable AI client/backend that supports remote Streamable HTTP servers and OAuth 2.1 authentication.",
+        "An Intercom workspace account."
+      ],
+      "faq": [
+        {
+          "q": "Do I need an Intercom access token?",
+          "a": "No. Intercom’s official remote MCP server uses OAuth 2.1 — sign in with your Intercom workspace in the browser when prompted."
+        },
+        {
+          "q": "What if my Intercom workspace is hosted in the EU?",
+          "a": "After installing, update the server URL to `https://mcp.eu.intercom.com/mcp` using `adi-mono mcp save intercom --url https://mcp.eu.intercom.com/mcp`."
+        }
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "notes": [
+            "Initial release registering Intercom’s official remote Streamable HTTP MCP server (`https://mcp.intercom.com/mcp`)."
+          ]
+        }
+      ],
+      "readme": "# Intercom MCP\n\nConnect ADI agents and assistants to [Intercom](https://developers.intercom.com/docs/guides/mcp) through Intercom's official remote Model Context Protocol (MCP) server. Search customer conversations, inspect contacts and companies, and synthesize support insights.\n\n| kind | name | what it is |\n| --- | --- | --- |\n| mcp | `intercom` | Intercom's official Streamable HTTP MCP server (`https://mcp.intercom.com/mcp`) |\n\n## What it does\n\n- **Conversations & tickets** — Search, read, and summarize customer support conversations.\n- **Contacts & companies** — Look up customer profiles, segments, and history.\n- **Support insights** — Spot recurring bugs, feature requests, and customer pain points.\n\n## Install it\n\n```sh\nadi-mono marketplace install adi/intercom\n```\n\nThis registers the `intercom` MCP server definition (`https://mcp.intercom.com/mcp`, Streamable HTTP transport) in your ADI MCP store.\n\nAttach it to any ADI agent in **Settings → Agents** or via CLI:\n\n```sh\nadi-mono agents save <your-agent> --mcp intercom\n```\n\nVerify the server definition:\n\n```sh\nadi-mono mcp show intercom\n```\n\n## Authentication\n\n- **Transport**: Streamable HTTP (`https://mcp.intercom.com/mcp`, or `https://mcp.eu.intercom.com/mcp` for EU-hosted workspaces)\n- **Auth**: OAuth 2.1 — sign in with your Intercom account and authorize your workspace.\n\n## Verify\n\nOnce connected and authenticated, try asking your agent:\n\n> \"Summarize the top customer issues reported in Intercom this week.\"\n\n## Links\n\n- Official MCP documentation: https://developers.intercom.com/docs/guides/mcp\n",
+      "elements": [
+        {
+          "kind": "mcp",
+          "name": "intercom",
+          "description": "Intercom’s official Streamable HTTP MCP server (`https://mcp.intercom.com/mcp`) with OAuth 2.1 authentication."
+        }
+      ]
     }
   ]
 }
