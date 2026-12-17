@@ -242,11 +242,11 @@
         "agent",
         "ranking"
       ],
-      "version": "1.5.0",
+      "version": "1.6.0",
       "repo": "https://github.com/adi-family/mp-rss-reader.git",
-      "commit": "5248558d5fad00f3bc5d9ba9376860650e5e1e06",
+      "commit": "4fccc9cb2bf82dfd88e812a20a10427c3cd809f9",
       "branch": "main",
-      "icon": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/5248558d5fad00f3bc5d9ba9376860650e5e1e06/assets/icon.svg",
+      "icon": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/4fccc9cb2bf82dfd88e812a20a10427c3cd809f9/assets/icon.svg",
       "readme": "# RSS Reader\n\nA fast, self-hosted RSS, Atom, RDF, and JSON Feed reader with local SQLite storage and an optional AI news-ranking agent (`rss-news-ranker`) that scores, categorizes, summarizes, and flags important stories tailored to your interests.\n\n## What's Included\n\n| Kind | Name | Purpose |\n| --- | --- | --- |\n| Dashboard | `rss-reader` | 3-pane React + Hono reader with local SQLite storage, AI score badges, Important view, Top-ranked sort, Ranking Settings, and Talk with Agent drawer |\n| Tool | `rank-news` | CLI tool (`tools/rank-news.ts`) exposing `RankNews(id, { score, category, summary, important })`, article lookup, and reader interests |\n| Tool | `rss-helper` | Full CLI + direct SQLite tool (`tools/rss-helper.ts`) for managing feeds, items, settings, and running SQL queries/edits on `data/rss.sqlite` |\n| Agent | `rss-news-ranker` | Backend-less news-ranking agent (`agents/rss-news-ranker.toml`) wired to `rank-news` — attach any LLM backend you prefer |\n| Agent | `rss-news-helper` | Conversational assistant (`agents/rss-news-helper.toml`) wired to `rss-helper` and `rank-news` — discuss articles, manage feeds, and edit SQLite directly |\n\n## Highlights\n\n- **Universal feed support** — RSS 2.0, RSS 1.0 (RDF), Atom 1.0, and JSON Feed 1.0/1.1, with automatic `<link rel=\"alternate\">` discovery from any site URL.\n- **AI-powered triage** — `rss-news-ranker` scores articles 1–10, tags categories, writes 1–2 sentence takeaways, and flags must-read items with an **Important** badge.\n- **Talk with Agent** — Open the built-in **Talk with Agent** slide-over drawer to chat with `rss-news-helper` about articles, organize feeds, update preferences, or run SQLite edits directly, with live dashboard refresh.\n- **Biased to your interests** — Configure what you care about (and what to downrank) in **Ranking settings** so the agent ranks for *your* taste.\n- **Clean 3-pane reading** — Dark & light themes, sanitized HTML rendering, folders, instant search, starring, mobile drill-down layout, and full keyboard navigation (`j`/`k`, `m`, `s`, `o`, `r`, `/`, `a`).\n- **Local-first storage** — Everything lives in a local SQLite database (`data/rss.sqlite` via `bun:sqlite`) with conditional GET (`ETag` / `Last-Modified`) refreshes.\n\n## Getting Started\n\n1. Install this bundle from the ADI Marketplace (into a new project, e.g. **RSS Reader**).\n2. Open `https://rss-reader.adi/` and subscribe to feeds (or click **Load starter feeds**).\n3. Attach any configured LLM backend to `rss-news-ranker` and `rss-news-helper` from **Settings → Agents** (or run `adi-mono agents save rss-news-ranker --llm <backend-id>` and `adi-mono agents save rss-news-helper --llm <backend-id>`).\n4. Open **Ranking settings** (gear icon) to describe your interests, or click **Talk with Agent** to chat with `rss-news-helper`.\n\n## Licence\n\nMIT.\n",
       "elements": [
         {
@@ -277,32 +277,32 @@
       ],
       "gallery": [
         {
-          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/5248558d5fad00f3bc5d9ba9376860650e5e1e06/assets/gallery-1-desktop-ranking.png",
+          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/4fccc9cb2bf82dfd88e812a20a10427c3cd809f9/assets/gallery-1-desktop-ranking.png",
           "kind": "image",
           "caption": "Your feeds, ranked by what matters — 1–10 scores, topic tags, and crisp takeaways in a 3-pane reader."
         },
         {
-          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/5248558d5fad00f3bc5d9ba9376860650e5e1e06/assets/gallery-2-desktop-settings.png",
+          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/4fccc9cb2bf82dfd88e812a20a10427c3cd809f9/assets/gallery-2-desktop-settings.png",
           "kind": "image",
           "caption": "Tell the ranker what you care about — bias scores toward your favorite topics and run analysis automatically."
         },
         {
-          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/5248558d5fad00f3bc5d9ba9376860650e5e1e06/assets/gallery-3-desktop-light.png",
+          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/4fccc9cb2bf82dfd88e812a20a10427c3cd809f9/assets/gallery-3-desktop-light.png",
           "kind": "image",
           "caption": "Warm light mode — distraction-free reading with sanitized HTML and local SQLite storage."
         },
         {
-          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/5248558d5fad00f3bc5d9ba9376860650e5e1e06/assets/gallery-4-mobile-list.png",
+          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/4fccc9cb2bf82dfd88e812a20a10427c3cd809f9/assets/gallery-4-mobile-list.png",
           "kind": "image",
           "caption": "Mobile · Top ranked — responsive drill-down with instant Top-ranked sorting and AI score badges."
         },
         {
-          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/5248558d5fad00f3bc5d9ba9376860650e5e1e06/assets/gallery-5-mobile-article.png",
+          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/4fccc9cb2bf82dfd88e812a20a10427c3cd809f9/assets/gallery-5-mobile-article.png",
           "kind": "image",
           "caption": "Mobile · Reading view — every story opens with its score, category, and concise summary."
         },
         {
-          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/5248558d5fad00f3bc5d9ba9376860650e5e1e06/assets/gallery-6-mobile-feeds.png",
+          "url": "https://raw.githubusercontent.com/adi-family/mp-rss-reader/4fccc9cb2bf82dfd88e812a20a10427c3cd809f9/assets/gallery-6-mobile-feeds.png",
           "kind": "image",
           "caption": "Mobile · Feeds & views — RSS, Atom, RDF, and JSON Feeds with smart views for Unread, Important, and Starred."
         }
