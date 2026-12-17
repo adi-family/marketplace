@@ -21,7 +21,6 @@ const FILE = new URL('../apps/marketplace.json', import.meta.url);
  */
 const LEGACY_INLINE = new Set([
   'invoice-generator@414c0d9de9aa6a9e581b4a85a72dc34721ba7cbd',
-  'rss-reader@1601c9c9e711a92d6d13783af07f0359ead2448f',
 ]);
 
 const SAFE_NAME = /^[A-Za-z0-9._-]+$/;
